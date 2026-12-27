@@ -1,4 +1,11 @@
-﻿# 抖音关键词搜索 (Douyin Search & Analytics) 更新日志
+# 抖音旅游舆情数据 更新日志
+
+## 1.5.4
+
+- 热榜切换到实时接口：`POST /api/douyin/hot/category` + `GET /api/douyin/hot/info`（废弃同步 `GET /api/douyin/hot-search`）。
+- 新增可选 `--category`：`default` 热点（默认）、`seeding` 种草、`fun` 娱乐、`social` 社会、`challenge` 挑战；显式非法值直接 `INVALID_ARGS`，不改写成默认。
+- 热榜改为异步创建+轮询；成功/empty 可带 `cost`；支持 `--save`（与 search 一致）。
+- 出参对齐用户端文档（`word` / `position` / `hot_value` / `label` 等，多为字符串）；更新 schema 与文档。
 
 ## 1.5.3
 - 用户搜索开放筛选：`--fans`（0–5）与 `--type`（0–3），创建/查询透传后端；非法枚举直接 `INVALID_ARGS`。
